@@ -1,0 +1,15 @@
+package app.db;
+
+import java.sql.*;
+
+public final class Db {
+    private static final String URL = "jdbc:h2:file:./data/guest;AUTO_SERVER=TRUE";
+    static {
+        try { Class.forName("org.h2.Driver"); }
+        catch (ClassNotFoundException e) { throw new RuntimeException(e); }
+    }
+    private Db() {}
+    public static Connection get() throws SQLException {
+        return DriverManager.getConnection(URL, "sa", "");
+    }
+}

@@ -1,0 +1,24 @@
+### 200 список
+GET http://localhost:8080/api/books
+### 200 path-параметр
+GET http://localhost:8080/api/books/1
+### 200 query-параметр
+GET http://localhost:8080/api/books?q=кобзар
+### 201 нова книга
+POST http://localhost:8080/api/books
+Content-Type: application/json
+
+{"title": "Тигролови", "author": "Іван Багряний", "pubYear": 1944}
+### 201 новий коментар
+POST http://localhost:8080/api/comments
+Content-Type: application/json
+
+{"bookId": 1, "author": "Student", "text": "Interesting book"}
+### 200 коментарі книги
+GET http://localhost:8080/api/books/1/comments
+### 204 видалення (підставте id коментаря)
+DELETE http://localhost:8080/api/comments/1?bookId=1
+### 400
+GET http://localhost:8080/api/books/abc
+### 404
+GET http://localhost:8080/api/books/999

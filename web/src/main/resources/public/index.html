@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<title>Каталог книг</title>
+<h1>Каталог книг</h1>
+<ul id="book-list"></ul>
+<script>
+async function loadBooks() {
+  const response = await fetch("/api/books");
+  const data = await response.json();
+  const list = document.getElementById("book-list");
+  for (const book of data.items ?? data) {
+    const item = document.createElement("li");
+    item.textContent = `${book.title} — ${book.author}`;
+    list.appendChild(item);
+  }
+}
+loadBooks();
+</script>
+</html>

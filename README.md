@@ -1,7 +1,7 @@
-# MPF_Labs, лабораторна 2
+# MPF_Labs, лабораторна 3 (Javalin)
 JDK 17+, Maven 3.9+. Запуск з кореня:
 
     mvn clean install
-    mvn -pl web jetty:run
+    mvn -pl web exec:java
 
-http://localhost:8080/books . БД: ./data/guest.mv.db
+http://localhost:8080/ . Перевірка маршрутів: requests.http
